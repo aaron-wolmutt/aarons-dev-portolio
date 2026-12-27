@@ -1,0 +1,28 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments (uv also places an internal .gitignore inside .venv)
+.venv/
+venv/
+ENV/
+
+# Distribution & packaging
+build/
+dist/
+*.egg-info/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/
