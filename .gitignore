@@ -26,3 +26,42 @@ dist/
 .DS_Store
 .vscode/
 .idea/
+
+# Dependencies
+node_modules/
+
+# Build outputs & TypeScript
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vite/
+*.tsbuildinfo
+*.tgz
+
+# Logs & runtime data
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.seed
+*.pid.lock
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Testing & coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Caches & temp files
+.npm/
+.eslintcache
+.parcel-cache/
+.cache/
+.turbo/
+.node_repl_history
