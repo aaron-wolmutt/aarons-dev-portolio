@@ -1,13 +1,28 @@
 import {
   Button, CloseButton, Container, Dialog, Heading, HStack, Link, Menu,
-  Portal, Span, Stack, Text,
+  Portal, Span, Stack, Text, Tooltip,
 } from "@chakra-ui/react"
-import { useState } from "react"
+import { type ReactElement, useState } from "react"
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6"
 import { LuArrowUpRight, LuChevronDown, LuFileText } from "react-icons/lu"
 import { ColorModeButton } from "./components/ui/color-mode"
 import { MarkdownPreview } from "./Tools"
 import "@fontsource-variable/inter"
+
+function FeaturesTooltip({ children }: { children: ReactElement }) {
+  return (
+    <Tooltip.Root openDelay={300}>
+      <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
+      <Portal>
+        <Tooltip.Positioner>
+          <Tooltip.Content maxW="64">
+            Tools to showcase my development skills
+          </Tooltip.Content>
+        </Tooltip.Positioner>
+      </Portal>
+    </Tooltip.Root>
+  )
+}
 
 const features = [
   { title: "Markdown Preview", icon: LuFileText, tool: MarkdownPreview },
@@ -48,7 +63,8 @@ export function App() {
           </Heading>
           <Text color="fg.muted" fontSize="lg" maxW="xl" lineHeight="tall">
             I'm a developer from Madison, WI. I design, code, and test
-            new tools that add value.
+            new tools that add value. In my free time, I enjoy watching sports, gaming, 
+            and visiting restaurants/bars with friends. 
           </Text>
           <Button asChild rounded="lg">
             <a href="https://github.com/aaron-wolmutt"><FaGithub /> GitHub <LuArrowUpRight /></a>
@@ -59,7 +75,11 @@ export function App() {
         </Stack>
 
         <Stack as="section" gap="0" pb="12">
-          <Heading as="h2" size="xl" mb="4">Features</Heading>
+          <FeaturesTooltip>
+            <Heading as="h2" size="xl" mb="4" alignSelf="start" cursor="help" tabIndex={0}>
+              Features
+            </Heading>
+          </FeaturesTooltip>
           {features.map(({ title, icon: Icon, tool: Tool }) => (
             <Dialog.Root key={title} lazyMount placement="center" scrollBehavior="inside"
               open={active === title} onOpenChange={({ open }) => setActive(open ? title : null)}
